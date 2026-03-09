@@ -16,25 +16,29 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+---
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+Syarat agar bisa scroll dengan **TailwindCSS:**
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+1. _Container_ utama harus `flex flex-col`
+2. Elemen dengan tinggi tetap harus memiliki _height_ yang jelas dan `flex-none`
+3. Area yang mengisi sisa tinggi gunakan `flex-1 min-h-0`
+4. Tambahkan `overflow-y-auto` pada area yang ingin di-_scroll_
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**Contoh:**
 
-## Learn More
+```html
+<div class="h-screen flex flex-col">
+    <div class="h-[30px] flex-none">
+        Header
+    </div>
 
-To learn more about Next.js, take a look at the following resources:
+    <div class="flex-1 min-h-0 overflow-y-auto">
+        <div class="h-[700px]">
+            Content yang tinggi
+        </div>
+    </div>
+</div>
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+Intinya: **header fixed, konten pakai `flex-1 min-h-0`, lalu aktifkan `overflow-y-auto` supaya bisa scroll.**
